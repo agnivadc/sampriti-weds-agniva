@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 300 300">
+  <defs>
+    <radialGradient id="lacquer" cx=".40" cy=".29" r=".75">
+      <stop stop-color="#b94553"/>
+      <stop offset="1" stop-color="#832239"/>
+    </radialGradient>
+    <path id="petal" d="M150 40c-8-7-11-17 0-28 11 11 8 21 0 28Zm0-21v13m-13 9q-8-9-13-5 2 7 11 7m28-2q8-9 13-5-2 7-11 7"/>
+    <path id="leaf" d="M150 61q-11 6 0 13 11-7 0-13Zm0 4v5"/>
+  </defs>
+  <circle cx="150" cy="150" r="141" fill="#691c31" opacity=".18"/>
+  <path d="M150 10c81-2 140 62 140 140 1 77-62 141-140 140-78 2-140-63-140-140C8 73 73 10 150 10Z" fill="url(#lacquer)" stroke="#782039" stroke-width="2.5"/>
+  <g fill="none" stroke="#ffe0a2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="150" cy="150" r="129" stroke-opacity=".72"/>
+    <path d="M150 48c59-3 104 45 102 102 3 57-45 104-102 102-56 2-105-45-102-102-3-56 45-105 102-102Z" stroke-width="1.8"/>
+    <circle cx="150" cy="150" r="96" stroke-dasharray="1 4"/>
+    <g stroke-width="1.65">
+      <use href="#petal"/><use href="#petal" transform="rotate(45 150 150)"/>
+      <use href="#petal" transform="rotate(90 150 150)"/><use href="#petal" transform="rotate(135 150 150)"/>
+      <use href="#petal" transform="rotate(180 150 150)"/><use href="#petal" transform="rotate(225 150 150)"/>
+      <use href="#petal" transform="rotate(270 150 150)"/><use href="#petal" transform="rotate(315 150 150)"/>
+    </g>
+    <use href="#leaf"/><use href="#leaf" transform="rotate(90 150 150)"/>
+    <use href="#leaf" transform="rotate(180 150 150)"/><use href="#leaf" transform="rotate(270 150 150)"/>
+    <path d="M89 199q29 11 61-1t61 1M105 211q23 3 45-6 22 9 45 6" stroke-width="1.6"/>
+  </g>
+  <g font-family="Georgia, serif" fill="#fff1cd" font-style="italic">
+    <text x="92" y="174" font-size="97">S</text>
+    <text x="147" y="180" font-size="94">A</text>
+    <text x="137" y="130" font-size="26" fill="#ffce88">&amp;</text>
+  </g>
+</svg>
