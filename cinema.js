@@ -17,10 +17,26 @@
   const pointerLight = [.31, .19];
   const events = story.slice(2);
   const direction = {
-    sangeet: { cue: "After dark", line: "Join us with thumkas!", near: true, x: -10, y: 1, start: 1.13, end: 1.33, turn: 4.5, pitch: 3, yaw: 16 },
-    haldi: { cue: "In full bloom", line: "Turmeric, marigolds, and shades of pink.", near: true, x: 2, y: -8, start: 1.11, end: 1.37, turn: -3, pitch: 15, yaw: -4 },
-    biye: { cue: "By lamplight", line: "Our Bengali wedding ceremony.", x: -2, y: 2, start: 1.42, end: 1.12, turn: -2.5, pitch: -6, yaw: 7 },
-    "bashi-biye": { cue: "The next morning", line: "One last morning together.", x: 2, y: 2, start: 1.43, end: 1.10, turn: 2.5, pitch: -12, yaw: -6 },
+    sangeet: {
+      cue: "After dark", line: "Join us with thumkas!",
+      alt: "Two dancers in orange and gold turn under strings of lights on a terrace",
+      near: true, x: -5, y: 0, start: 1.08, end: 1.20, turn: 2.5, pitch: 3, yaw: 12,
+    },
+    haldi: {
+      cue: "In full bloom", line: "Turmeric, marigolds, and shades of pink.",
+      alt: "A hand patterned with mehndi beside a brass tray of turmeric and marigolds",
+      near: true, x: 2, y: -4, start: 1.09, end: 1.28, turn: -2, pitch: 10, yaw: -4,
+    },
+    biye: {
+      cue: "By lamplight", line: "Our Bengali wedding ceremony.",
+      alt: "Red and ivory wedding cloths tied together beside glowing brass lamps",
+      x: -2, y: 2, start: 1.32, end: 1.09, turn: -2, pitch: -6, yaw: 7,
+    },
+    "bashi-biye": {
+      cue: "The next morning", line: "One last morning together.",
+      alt: "Two hands dip their fingers into a brass bowl with floating rose petals",
+      x: 2, y: -2, start: 1.24, end: 1.09, turn: 2, pitch: -8, yaw: -5,
+    },
   };
   let moving = false;
   let frame = 0;
@@ -50,8 +66,8 @@
         </div>
         <figure class="event-figure">
           <div class="event-mat">
-            ${picture(event, { alt: event.alt })}
-            ${scene.near ? `<img class="event-near" src="camera-layers.svg#${event.id}" alt="" width="1200" height="760">` : ""}
+            <img class="event-art" src="media/events/${event.id}.webp" alt="${scene.alt}" width="1440" height="960" loading="lazy" decoding="async">
+            ${scene.near ? '<div class="event-near" aria-hidden="true"></div>' : ""}
             ${event.id === "biye" ? '<div class="event-silk" aria-hidden="true"></div>' : ""}
           </div>
           <figcaption><span>${number(index)} / ${scene.cue}</span><span>Illustration</span></figcaption>

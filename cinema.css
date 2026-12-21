@@ -234,18 +234,21 @@ html[data-motion="on"] { scroll-behavior: auto; }
   border: 1px solid var(--line); background: var(--image-edge); box-shadow: 0 .85rem 2rem #20141929;
   perspective: 61rem;
 }
-.event-mat img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.event-art { display: block; width: 100%; height: 100%; object-fit: cover; }
 .event-mat .event-near, .event-silk { display: none; position: absolute; inset: 0; pointer-events: none; }
+#sangeet .event-near { background: radial-gradient(ellipse at 9% 85%, #f9ad5928, transparent 37%), radial-gradient(ellipse at 87% 14%, #fce1b51c, transparent 34%); }
+#haldi .event-near { background: linear-gradient(128deg, #fff1ce38, transparent 58%); }
 .event-mat::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(150deg, #fff4de1f, transparent 32%, transparent 72%, #2f132027); }
 .event-silk::before, .event-silk::after {
   content: ""; position: absolute; inset: 0 0 0 auto; width: 34%; --side: 1;
-  background: repeating-linear-gradient(90deg, #6c233a, #a54b57 22%, #46192f 47%);
+  background: repeating-linear-gradient(0deg, #f8d59b12 0 1px, transparent 1px 3px),
+    linear-gradient(90deg, #2c101b, #801d32 30%, #480f25 55%, #a34a55 82%, #35101e);
   border-inline: 3px double #f2bf85a3; box-shadow: 0 0 1.4rem #250d1ccc;
   transform: translateX(calc(var(--side) * (18% + var(--silk, 0) * 100%))) skewX(calc(var(--side) * 4deg));
 }
 .event-silk::before { inset-inline: 0 auto; --side: -1; }
 .event-figure figcaption { display: flex; justify-content: space-between; gap: .55rem; margin-top: .8rem; color: var(--soft); }
-[data-motion="on"] .event-mat img:first-child {
+[data-motion="on"] .event-art {
   transform: translate3d(var(--cam-x, 0%), var(--cam-y, 0%), 0) rotateX(var(--cam-pitch, 0deg))
     rotateY(var(--cam-yaw, 0deg)) rotate(var(--cam-turn, 0deg)) scale(var(--cam-zoom, 1));
 }
