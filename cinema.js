@@ -43,16 +43,11 @@
   let drawGlass;
   let active;
 
-  function renderIndex(selector, cover = false) {
-    document.querySelector(selector).innerHTML = events.map(({ id, name, tag, schedule }, index) => {
-      const date = tag.split(", ").at(-1).replace("February 2027", "Feb");
-      return `<a href="#${id}"><span class="index-number" aria-hidden="true">${number(index)}</span><strong>${cover && id === "sangeet" ? "Sangeet" : name}</strong>
-        <span class="index-when">${date} <span aria-hidden="true">·</span> ${schedule.Time.replace(" onwards", "")}</span><span class="index-arrow" aria-hidden="true">↗</span></a>`;
-    }).join("");
-  }
-
-  renderIndex(".cover-index", true);
-  renderIndex(".event-index");
+  document.querySelector(".event-index").innerHTML = events.map(({ id, name, tag, schedule }, index) => {
+    const date = tag.split(", ").at(-1).replace("February 2027", "Feb");
+    return `<a href="#${id}"><span class="index-number" aria-hidden="true">${number(index)}</span><strong>${name}</strong>
+      <span class="index-when">${date} <span aria-hidden="true">·</span> ${schedule.Time.replace(" onwards", "")}</span><span class="index-arrow" aria-hidden="true">↗</span></a>`;
+  }).join("");
   document.querySelector(".celebration-scenes").innerHTML = events.map((event, index) => {
     const scene = direction[event.id];
     return `<article class="event-chapter" id="${event.id}" aria-labelledby="event-${event.id}">
@@ -70,7 +65,7 @@
             ${scene.near ? '<div class="event-near" aria-hidden="true"></div>' : ""}
             ${event.id === "biye" ? '<div class="event-silk" aria-hidden="true"></div>' : ""}
           </div>
-          <figcaption><span>${number(index)} / ${scene.cue}</span><span>Illustration</span></figcaption>
+          <figcaption><span>${number(index)} / ${scene.cue}</span></figcaption>
         </figure>
         <div class="event-info">
           <dl class="event-details">${Object.entries(event.schedule).map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join("")}</dl>
@@ -248,13 +243,11 @@
     const out = smooth(.43, .83, p);
 
     opening.classList.toggle("is-cutting", cut > .005);
-    opening.classList.toggle("is-faded", out > .86);
     for (const [key, value] of Object.entries({
       "cover-x": `${-push * (narrow.matches ? 2 : 4.5)}%`,
       "cover-y": `${-push * 4}%`,
       zoom: 1 + .34 * push,
       out,
-      travel: p,
       wipe: `${cut * 133}%`,
       trace: 1 - draw,
       ring,

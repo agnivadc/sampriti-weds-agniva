@@ -137,13 +137,12 @@ function renderReply() {
   const eventLabel = (event) => personalized && event.heading ? `${event.name} · ${event.heading}` : sceneName(event);
   reply.innerHTML = `<div class="reply-inner">
     <div class="letter-copy">
-      ${cinema ? '<p class="eyebrow"><span>03</span> RSVP</p>' : `<p class="chapter-index">${doodle ? "The guestbook" : "The reply"} <span></span> ${placeAndYear}</p>`}
-      <p class="bangla" lang="bn">${doodle || cinema ? "আপনার উত্তর" : "আমন্ত্রণ"}</p>
+      <p class="chapter-index">${doodle ? "The guestbook" : "The reply"} <span></span> ${placeAndYear}</p>
+      <p class="bangla" lang="bn">${doodle ? "আপনার উত্তর" : "আমন্ত্রণ"}</p>
       <h2 id="reply-title">Will you<br><i>join us?</i></h2>
       <p class="chapter-note">${personalized
         ? "One reply per guest. Tell us who’s coming, then answer for each celebration."
         : "Choose an answer for each celebration. This is a sample, so nothing is sent or saved."}</p>
-      ${cinema ? `<p class="reply-signature"><img src="media/wedding-crest.svg" alt="" width="54" height="54"><span>With love,<br><i>${couple}</i></span></p>` : ""}
     </div>
     <form class="letter"${personalized ? ' method="post" autocomplete="off" aria-describedby="preview-notice"' : ""}>
       ${personalized ? `<p class="preview-notice" id="preview-notice"><strong>Preview only.</strong> Use sample details. Nothing is sent or saved.</p>
@@ -369,7 +368,7 @@ function runMotionStudy() {
   });
 }
 
-renderReply();
+if (!cinema) renderReply();
 if (!doodle && !cinema) {
   renderChapters();
   runMotionStudy();
