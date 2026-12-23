@@ -287,6 +287,7 @@
   function setupMusic() {
     const track = document.querySelector("#wedding-music");
     const button = nav.querySelector(".music-toggle");
+    if (!track || !button) return;
 
     function syncButton() {
       const playing = !track.paused;
