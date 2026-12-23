@@ -28,7 +28,7 @@
       near: true, x: 2, y: -4, start: 1.09, end: 1.28, turn: -2, pitch: 10, yaw: -4,
     },
     biye: {
-      cue: "Two lives, one knot", line: "Our Bengali wedding ceremony.",
+      cue: "The sacred knot", line: "Our Bengali wedding ceremony.",
       alt: "Red and ivory wedding cloths tied together beside glowing brass lamps",
       x: -2, y: 2, start: 1.32, end: 1.09, turn: -2, pitch: -6, yaw: 7,
     },
