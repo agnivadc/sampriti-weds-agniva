@@ -73,8 +73,12 @@ html[data-motion="on"] { scroll-behavior: auto; }
   justify-self: end; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0;
   border: 1px solid transparent; border-radius: 50%; color: var(--cream); background: transparent;
 }
+.music-toggle[data-state="ready"] { border-color: #f6ddce60; }
 .music-toggle:hover { background: #fff4ea26; }
-.music-toggle[hidden], .music-toggle:not([data-playing]) .music-playing, .music-toggle[data-playing] .music-paused { display: none; }
+.music-toggle[hidden],
+.music-toggle:not([data-state="ready"]) .music-ready,
+.music-toggle:not([data-state="playing"]) .music-playing,
+.music-toggle:not([data-state="paused"]) .music-paused { display: none; }
 [data-motion="on"] .invite-nav :is(.invite-links a, .music-toggle) { transition: background-color .24s; }
 
 .reel { position: relative; }

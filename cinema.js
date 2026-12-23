@@ -289,10 +289,9 @@
     const button = nav.querySelector(".music-toggle");
     if (!track || !button) return;
 
-    function syncButton() {
-      const playing = !track.paused;
-      const label = playing ? "Pause music" : "Play music";
-      button.toggleAttribute("data-playing", playing);
+    function setButtonState(state) {
+      const label = state === "playing" ? "Pause music" : "Play music";
+      button.dataset.state = state;
       button.setAttribute("aria-label", label);
       button.title = label;
     }
@@ -300,21 +299,35 @@
     function playMusic() {
       track.play().catch((error) => {
         if (error.name !== "NotAllowedError" && error.name !== "AbortError") {
+          setButtonState("paused");
           console.warn("Could not play the invitation music.", error);
         }
       });
     }
 
+    function startOnTap(event) {
+      if (event.isTrusted && !button.contains(event.target) && track.paused) playMusic();
+    }
+
     track.volume = .35;
-    track.addEventListener("play", syncButton);
-    track.addEventListener("pause", syncButton);
-    button.addEventListener("click", () => {
-      if (track.paused) playMusic();
-      else track.pause();
+    track.addEventListener("playing", () => {
+      if (track.paused) return;
+      setButtonState("playing");
+      document.removeEventListener("click", startOnTap, true);
     });
-    document.addEventListener("click", (event) => {
-      if (!button.contains(event.target) && track.paused) playMusic();
-    }, { once: true });
+    track.addEventListener("pause", () => {
+      if (track.paused && button.dataset.state === "playing") setButtonState("paused");
+    });
+    button.addEventListener("click", () => {
+      if (button.dataset.state !== "playing") {
+        playMusic();
+        return;
+      }
+      track.pause();
+      setButtonState("paused");
+    });
+    document.addEventListener("click", startOnTap, true);
+    setButtonState("ready");
     button.hidden = false;
     playMusic();
   }
