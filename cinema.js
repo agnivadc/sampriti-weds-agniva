@@ -28,7 +28,7 @@
       near: true, x: 2, y: -4, start: 1.09, end: 1.28, turn: -2, pitch: 10, yaw: -4,
     },
     biye: {
-      cue: "By lamplight", line: "Our Bengali wedding ceremony.",
+      cue: "Two lives, one knot", line: "Our Bengali wedding ceremony.",
       alt: "Red and ivory wedding cloths tied together beside glowing brass lamps",
       x: -2, y: 2, start: 1.32, end: 1.09, turn: -2, pitch: -6, yaw: 7,
     },
@@ -38,7 +38,6 @@
       x: 2, y: -2, start: 1.24, end: 1.09, turn: 2, pitch: -8, yaw: -5,
     },
   };
-  let moving = false;
   let frame = 0;
   let drawGlass;
   let active;
@@ -46,7 +45,7 @@
   document.querySelector(".event-index").innerHTML = events.map(({ id, name, tag, schedule }, index) => {
     const date = tag.split(", ").at(-1).replace("February 2027", "Feb");
     return `<a href="#${id}"><span class="index-number" aria-hidden="true">${number(index)}</span><strong>${name}</strong>
-      <span class="index-when">${date} <span aria-hidden="true">·</span> ${schedule.Time.replace(" onwards", "")}</span><span class="index-arrow" aria-hidden="true">↗</span></a>`;
+      <span class="index-when">${date} <span aria-hidden="true">·</span> ${schedule.Time}</span><span class="index-arrow" aria-hidden="true">↗</span></a>`;
   }).join("");
   document.querySelector(".celebration-scenes").innerHTML = events.map((event, index) => {
     const scene = direction[event.id];
@@ -234,8 +233,8 @@
     const chapterBounds = chapters.map(({ section }) => section.getBoundingClientRect());
     const navBounds = navSections.map((section) => section.getBoundingClientRect());
     const runway = Math.max(1, rect.height - bounds.height);
-    const stickyTop = moving ? parseFloat(getComputedStyle(opening).top) : 0;
-    const p = moving ? clamp((stickyTop - rect.top) / runway) : 0;
+    const stickyTop = parseFloat(getComputedStyle(opening).top);
+    const p = clamp((stickyTop - rect.top) / runway);
     const push = smooth(0, .77, p);
     const cut = smooth(.41, .96, p);
     const draw = smooth(.44, .9, p);
@@ -260,7 +259,7 @@
     chapters.forEach(({ section, scene }, index) => {
       const pos = chapterBounds[index];
       if (pos.top > height || pos.bottom < 0) return;
-      const travel = moving ? smooth(-height * .48, height * .77, pos.top) : 1;
+      const travel = smooth(-height * .48, height * .77, pos.top);
       const phase = 1 - travel;
       section.style.setProperty("--phase", phase);
       section.style.setProperty("--cam-x", `${scene.x * phase}%`);
@@ -285,21 +284,42 @@
     if (!frame) frame = requestAnimationFrame(paint);
   }
 
-  let coverBefore;
-  setupMotion((value) => {
-    moving = value;
-    if (coverBefore) {
-      // Keep the content below the reel still when its sticky runway is added or removed.
-      const delta = reel.getBoundingClientRect().bottom + scrollY - coverBefore.bottom - coverBefore.y;
-      const top = coverBefore.bottom <= innerHeight / 2
-        ? coverBefore.y + delta
-        : Math.min(coverBefore.y, Math.max(0, opening.offsetHeight - innerHeight));
-      if (Math.abs(top - scrollY) > 1) scrollTo({ top, behavior: "instant" });
+  function setupMusic() {
+    const track = document.querySelector("#wedding-music");
+    const button = nav.querySelector(".music-toggle");
+
+    function syncButton() {
+      const playing = !track.paused;
+      const label = playing ? "Pause music" : "Play music";
+      button.toggleAttribute("data-playing", playing);
+      button.setAttribute("aria-label", label);
+      button.title = label;
     }
-    schedule();
-  }, () => {
-    coverBefore = { bottom: reel.getBoundingClientRect().bottom, y: scrollY };
-  });
+
+    function playMusic() {
+      track.play().catch((error) => {
+        if (error.name !== "NotAllowedError" && error.name !== "AbortError") {
+          console.warn("Could not play the invitation music.", error);
+        }
+      });
+    }
+
+    track.volume = .35;
+    track.addEventListener("play", syncButton);
+    track.addEventListener("pause", syncButton);
+    button.addEventListener("click", () => {
+      if (track.paused) playMusic();
+      else track.pause();
+    });
+    document.addEventListener("click", (event) => {
+      if (!button.contains(event.target) && track.paused) playMusic();
+    }, { once: true });
+    button.hidden = false;
+    playMusic();
+  }
+
+  root.dataset.motion = "on";
+  schedule();
   new ResizeObserver(([entry]) => {
     opening.style.setProperty("--opening-height", `${entry.borderBoxSize[0].blockSize}px`);
     schedule();
@@ -309,7 +329,6 @@
     schedule();
   });
   nav.addEventListener("pointermove", (event) => {
-    if (!moving) return;
     const rect = nav.getBoundingClientRect();
     pointerLight[0] = clamp((event.clientX - rect.x) / rect.width);
     pointerLight[1] = clamp((event.clientY - rect.y) / rect.height);
@@ -325,5 +344,6 @@
   function startGlass() {
     setupGlass().catch((error) => console.warn("Could not render the glass; using the static glass style.", error));
   }
+  setupMusic();
   startGlass();
 })();

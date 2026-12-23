@@ -67,7 +67,7 @@ const filmChapters = {
   haldi: {
     owner: `${invitation.first}’s`, tag: "Thursday, 11 February 2027",
     note: "Join us for a morning of turmeric and marigolds.",
-    schedule: { Time: "11 AM", Venue: royalPark, Attire: "Shades of pink", Afterward: "Lunch" },
+    schedule: { Time: "11 AM onwards", Venue: royalPark, Attire: "Shades of pink", Afterward: "Lunch" },
   },
   biye: {
     heading: "The Day", tag: "Thursday, 11 February 2027",
